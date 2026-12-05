@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>制御工学アトラス — フィードバック・ラプラス変換・ボード線図・PID・LQR倒立振子を動くシミュレーターで学ぶ</title>
+  <meta
+    name="description"
+    content="制御工学の本質を直感的に学べるインタラクティブ学習Webサイト。フィードバック制御、ラプラス変換、伝達関数、s平面の極配置、ラウス安定判別、根軌跡、ボード＆ナイキスト線図、PIDチューニング、現代制御（状態空間・LQR倒立振子）を動くシミュレーター・演習クイズ・用語辞書で体系解説。"
+  />
+  <meta property="og:title" content="制御工学アトラス (Control Engineering Atlas)" />
+  <meta
+    property="og:description"
+    content="測り、比べ、戻す。フィードバック・時間応答・ボード線図・PID・LQR倒立振子を動くリアルタイムシミュレーターで体験しながら学ぶ制御工学サイト。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pg-darksan.github.io/control-engineering/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       Header Navigation + Compact Live Visitor Counter
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="./favicon.svg" width="32" height="32" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">制御工学アトラス</span>
+          <span class="brand-sub">Control Engineering Atlas</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="章ナビゲーション">
+        <a class="nav-link" href="#overview">基礎・FB</a>
+        <a class="nav-link" href="#modeling">モデリング</a>
+        <a class="nav-link" href="#time-response">時間応答</a>
+        <a class="nav-link" href="#stability">安定・根軌跡</a>
+        <a class="nav-link" href="#frequency">周波数応答</a>
+        <a class="nav-link" href="#pid">PID制御</a>
+        <a class="nav-link" href="#modern">現代制御</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ・辞書</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="visitor-chip" href="#visitor-counter" title="累計来客数カウンターへ移動">
+          <span class="visitor-chip-dot" id="header-vc-dot" aria-hidden="true"></span>
+          <span class="visitor-chip-label">来客数</span>
+          <span class="visitor-chip-num mono" id="header-visitor-count">---</span>
+        </a>
+
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="サイト内検索を開く">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="ライト／ダークテーマ切替">
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="メニューを開く" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav class="mobile-drawer-nav" aria-label="モバイルナビゲーション">
+      <a class="nav-link" href="#overview">1. 基礎・フィードバック</a>
+      <a class="nav-link" href="#modeling">2. ラプラス・モデル</a>
+      <a class="nav-link" href="#time-response">3. 時間応答・極配置</a>
+      <a class="nav-link" href="#stability">4. 安定判別・根軌跡</a>
+      <a class="nav-link" href="#frequency">5. ボード・ナイキスト</a>
+      <a class="nav-link" href="#pid">6. PIDチューニング</a>
+      <a class="nav-link" href="#modern">7. 現代制御・倒立振子</a>
+      <a class="nav-link" href="#quiz-glossary">クイズ・用語辞書</a>
+      <a class="nav-link" href="#visitor-counter">来客数カウンター</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         Hero Section + Live Interactive Feedback Loop Oscilloscope
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">CONTROL ENGINEERING ATLAS · CLASSICAL TO MODERN</p>
+          <h1 class="hero-title">測り、比べ、戻す。<br />不確実な世界を思い通りに操る科学。</h1>
+          <p class="hero-lead">
+            時速300kmで静かに走る新幹線、突風の中でホバリングするドローン、垂直着陸するロケット、ナノメートル単位で位置を決める半導体露光装置——これらを支える「見えない頭脳」が制御工学です。フィードバックの原理からラプラス変換、s平面の極、ボード線図、PIDチューニング、そしてLQR最適制御による倒立振子まで、手で動かせるリアルタイム実験室で本質を掴みましょう。
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#overview">第1章から学ぶ ↓</a>
+            <a class="btn btn-outline" href="#pid">PID実験室を触る</a>
+            <a class="btn btn-outline" href="#modern">倒立振子 LQRへ</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <span class="hero-metric-num">7 Chapters</span>
+              <span class="hero-metric-label">古典制御から現代制御まで網羅</span>
+            </div>
+            <div>
+              <span class="hero-metric-num">7 Live Labs</span>
+              <span class="hero-metric-label">物理・周波数・LQRリアルタイム演算</span>
+            </div>
+            <div>
+              <span class="hero-metric-num">14 Quiz · 42語</span>
+              <span class="hero-metric-label">4択理解度テスト＆検索用語辞書</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Live Demo Panel -->
+        <div class="hero-stage" aria-label="リアルタイムフィードバック制御オシロスコープ">
+          <div class="stage-bar">
+            <span class="stage-title">LIVE FEEDBACK LOOP BENCHMARK</span>
+            <div class="tab-group" id="hero-mode-tabs">
+              <button type="button" class="tab-btn is-active" data-mode="closed">フィードバック (PID)</button>
+              <button type="button" class="tab-btn" data-mode="open">開ループ（モデル頼み）</button>
+            </div>
+          </div>
+          <div class="stage-canvas-wrap">
+            <canvas class="stage-canvas" id="hero-canvas" aria-label="フィードバック制御と開ループ制御のリアルタイム波形"></canvas>
+          </div>
+          <div class="stage-controls">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-danger btn-sm" id="hero-dist-btn">突風外乱 d(t) を注入</button>
+              <button type="button" class="btn btn-outline btn-sm" id="hero-step-btn">目標値 r(t) 切替</button>
+            </div>
+            <span style="font-size:0.74rem;color:var(--text-muted);">※実機には −14% のモデル誤差を模擬</span>
+          </div>
+          <div class="telemetry-strip">
+            <div class="tele-cell">
+              <span class="tele-label">目標値 r(t)</span>
+              <span class="tele-val" id="hero-val-r">65.0</span>
+            </div>
+            <div class="tele-cell">
+              <span class="tele-label">制御量 y(t)</span>
+              <span class="tele-val" id="hero-val-y">65.0</span>
+            </div>
+            <div class="tele-cell">
+              <span class="tele-label">偏差 e = r − y</span>
+              <span class="tele-val" id="hero-val-e">0.0</span>
+            </div>
+            <div class="tele-cell">
+              <span class="tele-label">操作量 u(t)</span>
+              <span class="tele-val" id="hero-val-u">0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 01: Fundamentals & Feedback Architecture
+         ==================================================================== -->
+    <section class="chapter" id="overview">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 01 · FEEDBACK ARCHITECTURE</p>
+          <h2 class="chapter-title">制御工学の全体像とフィードバックの本質</h2>
+          <p class="chapter-lead">
+            制御とは「出力 <span class="mono">y(t)</span> を望みの目標 <span class="mono">r(t)</span> に一致させ続ける技術」です。予測だけで動かす<strong>開ループ制御</strong>は向かい風（外乱）や経年劣化（モデル誤差）に無力ですが、結果を測って戻す<strong>負帰還（ネガティブフィードバック）</strong>は、不確実な現実世界で驚異的なロバスト性を発揮します。
+          </p>
+        </div>
+
+        <!-- Interactive Block Diagram Explorer -->
+        <div class="panel block-diagram-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 style="font-size:1.05rem;">標準フィードバック・ブロック線図（各要素をクリックして解説を見る）</h3>
+            <span class="status-pill status-pill--info">閉ループ伝達関数 T(s) = P(s)C(s) / [1 + P(s)C(s)H(s)]</span>
+          </div>
+
+          <div class="block-svg-wrap">
+            <svg class="block-svg" viewBox="0 0 820 220" role="img" aria-label="標準フィードバック制御ループのブロック線図">
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="currentColor" />
+                </marker>
+              </defs>
+
+              <!-- Signal Lines -->
+              <g stroke="var(--text-muted)" stroke-width="2" fill="none" color="var(--text-muted)">
+                <!-- r -> sum -->
+                <line x1="48" y1="88" x2="148" y2="88" marker-end="url(#arr)" />
+                <!-- sum -> C -->
+                <line x1="194" y1="88" x2="274" y2="88" marker-end="url(#arr)" />
+                <!-- C -> dist sum -->
+                <line x1="400" y1="88" x2="472" y2="88" marker-end="url(#arr)" />
+                <!-- d -> dist sum -->
+                <line x1="494" y1="18" x2="494" y2="62" marker-end="url(#arr)" />
+                <!-- dist sum -> P -->
+                <line x1="516" y1="88" x2="558" y2="88" marker-end="url(#arr)" />
+                <!-- P -> y -->
+                <line x1="684" y1="88" x2="778" y2="88" marker-end="url(#arr)" />
+                <!-- Feedback loop: branch -> H -> sum -->
+                <polyline points="732,88 732,174 522,174" marker-end="url(#arr)" />
+                <polyline points="396,174 172,174 172,114" marker-end="url(#arr)" />
+              </g>
+
+              <!-- Branch dot -->
+              <circle cx="732" cy="88" r="4.5" fill="var(--text-muted)" />
+
+              <!-- Clickable Nodes -->
+              <g class="bd-node" data-block="r" tabindex="0" role="button" aria-label="目標値 r(t)">
+                <rect x="24" y="66" width="84" height="44" rx="8" fill="var(--surface-well)" stroke="var(--border-strong)" stroke-width="1.5" />
+                <text x="66" y="85" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--amber)">r(t)</text>
+                <text x="66" y="101" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">目標値</text>
+              </g>
+
+              <g class="bd-node" data-block="sum" tabindex="0" role="button" aria-label="比較器">
+                <circle cx="172" cy="88" r="20" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+                <text x="172" y="93" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--text)">Σ</text>
+                <text x="144" y="79" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--emerald)">+</text>
+                <text x="155" y="124" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="var(--crimson)">−</text>
+              </g>
+
+              <g class="bd-node" data-block="e" tabindex="0" role="button" aria-label="偏差 e(t)">
+                <rect x="206" y="54" width="58" height="26" rx="6" fill="var(--surface-well)" stroke="var(--border)" stroke-width="1.2" />
+                <text x="235" y="71" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)">e(t)</text>
+              </g>
+
+              <g class="bd-node is-selected" data-block="C" tabindex="0" role="button" aria-label="制御器 C(s)">
+                <rect x="278" y="58" width="122" height="60" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+                <text x="339" y="84" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="var(--accent-ink)">C(s)</text>
+                <text x="339" y="104" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-secondary)">制御器</text>
+              </g>
+
+              <g class="bd-node" data-block="u" tabindex="0" role="button" aria-label="操作量 u(t)">
+                <rect x="408" y="54" width="58" height="26" rx="6" fill="var(--surface-well)" stroke="var(--border)" stroke-width="1.2" />
+                <text x="437" y="71" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--teal)">u(t)</text>
+              </g>
+
+              <g class="bd-node" data-block="d" tabindex="0" role="button" aria-label="外乱 d(t)">
+                <circle cx="494" cy="88" r="18" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+                <text x="494" y="93" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text)">+</text>
+                <rect x="506" y="14" width="84" height="30" rx="6" fill="var(--crimson-soft)" stroke="var(--crimson)" stroke-width="1.2" />
+                <text x="548" y="33" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--crimson)">外乱 d(t)</text>
+              </g>
+
+              <g class="bd-node" data-block="P" tabindex="0" role="button" aria-label="制御対象 P(s)">
+                <rect x="562" y="58" width="122" height="60" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+                <text x="623" y="84" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="var(--text)">P(s)</text>
+                <text x="623" y="104" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-secondary)">制御対象</text>
+              </g>
+
+              <g class="bd-node" data-block="y" tabindex="0" role="button" aria-label="制御量 y(t)">
+                <rect x="742" y="44" width="66" height="36" rx="8" fill="var(--surface-well)" stroke="var(--border-strong)" stroke-width="1.4" />
+                <text x="775" y="66" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--accent-ink)">y(t)</text>
+              </g>
+
+              <g class="bd-node" data-block="H" tabindex="0" role="button" aria-label="センサ H(s)">
+                <rect x="396" y="148" width="124" height="52" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+                <text x="458" y="172" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--teal)">H(s)</text>
+                <text x="458" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-secondary)">センサ・検出器</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="bd-inspector" id="bd-inspector" aria-live="polite">
+            <div>
+              <span class="bd-symbol-badge" id="bd-symbol">C(s)</span>
+              <h4 id="bd-name" style="font-size:1.05rem;margin-bottom:6px;">制御器・コントローラ（Controller）</h4>
+              <p id="bd-role" style="font-size:0.86rem;"></p>
+            </div>
+            <div>
+              <div class="formula-box formula-box--accent mb-12" id="bd-formula"></div>
+              <p style="font-size:0.82rem;color:var(--text-muted);">
+                <strong>実世界の例：</strong><span id="bd-examples"></span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter 01 Interactive Disturbance Rejection Simulator -->
+        <div class="workbench">
+          <div class="panel panel-pad controls-col">
+            <div>
+              <h3 style="font-size:1.02rem;margin-bottom:4px;">実験1：開ループ vs フィードバック</h3>
+              <p style="font-size:0.82rem;">モデル誤差（経年変化・積載量差）と途中外乱に対して、フィードバックがどれほど強いか比較しましょう。</p>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="ch1-err-slider">プラントのモデル誤差 Δ</label>
+                <span class="control-val" id="ch1-err-val">−20%</span>
+              </div>
+              <input type="range" id="ch1-err-slider" min="-40" max="40" step="5" value="-20" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="ch1-dist-slider">向かい風・負荷外乱 d (t=4s〜)</label>
+                <span class="control-val" id="ch1-dist-val">0.35</span>
+              </div>
+              <input type="range" id="ch1-dist-slider" min="0" max="0.8" step="0.05" value="0.35" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="ch1-gain-slider">フィードバックゲイン K</label>
+                <span class="control-val" id="ch1-gain-val">4.0</span>
+              </div>
+              <input type="range" id="ch1-gain-slider" min="0.5" max="14" step="0.5" value="4.0" />
+            </div>
+
+            <label class="toggle-label">
+              <input type="checkbox" id="ch1-int-toggle" checked />
+              積分要素（I制御）を有効にして定常偏差を完全消去
+            </label>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">開ループ最終誤差</span>
+                <span class="kpi-value" id="ch1-open-err" style="color:var(--crimson);">55.0%</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">閉ループ最終誤差</span>
+                <span class="kpi-value" id="ch1-closed-err" style="color:var(--emerald);">0.0%</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">定常感度 |S(0)|</span>
+                <span class="kpi-value" id="ch1-sens">0.000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-box">
+            <div class="canvas-box-head">
+              <span class="canvas-box-title">ステップ応答＆外乱抑制の直接比較</span>
+              <div class="canvas-legend">
+                <span class="legend-item"><span class="legend-swatch legend-swatch--dashed" style="color:var(--amber);"></span>目標 r(t)=1</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent);"></span>フィードバック制御</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--crimson);"></span>開ループ制御</span>
+              </div>
+            </div>
+            <canvas class="plot-canvas plot-canvas--tall" id="ch1-canvas" aria-label="開ループと閉ループの外乱抑制比較グラフ"></canvas>
+          </div>
+        </div>
+
+        <!-- Classical vs Modern vs Optimal overview cards -->
+        <div class="grid-3 mt-24">
+          <article class="panel concept-card">
+            <span class="concept-tag">ERA 01 · CLASSICAL CONTROL</span>
+            <h3>古典制御理論（1930–1950年代）</h3>
+            <p>
+              ラプラス変換と伝達関数を使い、1入力1出力（SISO）系の入出力関係だけを周波数領域や s平面で解析します。ボード線図・ナイキスト線図・根軌跡・PID制御は現在も産業現場の主役です。
+            </p>
+          </article>
+          <article class="panel concept-card">
+            <span class="concept-tag">ERA 02 · MODERN CONTROL</span>
+            <h3>現代制御理論（1960年代〜）</h3>
+            <p>
+              アポロ計画の宇宙船姿勢制御などを契機に発展。システムの内部状態ベクトル <span class="mono">x(t)</span> を行列で記述する「状態空間表現」により、多入力多出力（MIMO）・LQR最適制御・カルマンフィルタを実現しました。
+            </p>
+          </article>
+          <article class="panel concept-card">
+            <span class="concept-tag">ERA 03 · ROBUST &amp; MPC</span>
+            <h3>ロバスト制御・モデル予測制御</h3>
+            <p>
+              モデル化誤差を数学的に許容する <span class="mono">H∞</span> 制御や、物理制約を守りながらリアルタイム最適化を繰り返すモデル予測制御（MPC）が、自動運転・再利用ロケット・ヒューマノイドロボットを動かしています。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 02: Physical Modeling, Laplace Transform & Transfer Functions
+         ==================================================================== -->
+    <section class="chapter chapter--tinted" id="modeling">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 02 · MODELING &amp; LAPLACE TRANSFORM</p>
+          <h2 class="chapter-title">モデリング・ラプラス変換と伝達関数</h2>
+          <p class="chapter-lead">
+            ニュートンの運動方程式やキルヒホッフの法則で物理系を記述すると<strong>微分方程式</strong>が現れます。ここにラプラス変換を施すと、微積分がただの掛け算 <span class="mono">× s</span>・割り算 <span class="mono">÷ s</span> に変わり、システムの本質を「入出力の比＝<strong>伝達関数 G(s)</strong>」として自在に操れるようになります。
+          </p>
+        </div>
+
+        <!-- Interactive Mass-Spring-Damper Mechanical Rig -->
+        <div class="workbench mb-24">
+          <div class="panel panel-pad controls-col">
+            <div>
+              <h3 style="font-size:1.02rem;margin-bottom:4px;">物理モデル ⇄ 伝達関数ラボ</h3>
+              <p style="font-size:0.82rem;">質量・粘性減衰・ばね定数を動かすと、微分方程式と伝達関数、そして物理運動が連動して変化します。</p>
+            </div>
+
+            <div class="tab-group" id="ch2-input-tabs">
+              <button type="button" class="tab-btn is-active" data-input="step">ステップ力</button>
+              <button type="button" class="tab-btn" data-input="impulse">瞬間衝撃</button>
+              <button type="button" class="tab-btn" data-input="sine">正弦波加振</button>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="ch2-m-slider">質量 m [kg]</label>
+                <span class="control-val" id="ch2-m-val">1.5 kg</span>
+              </div>
+              <input type="range" id="ch2-m-slider" min="0.4" max="5.0" step="0.1" value="1.5" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="ch2-c-slider">ダンパ減衰係数 c [N·s/m]</label>
+                <span class="control-val" id="ch2-c-val">1.2 N·s/m</span>
+              </div>
+              <input type="range" id="ch2-c-slider" min="0.0" max="8.0" step="0.1" value="1.2" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="ch2-k-slider">ばね定数 k [N/m]</label>
+                <span class="control-val" id="ch2-k-val">12.0 N/m</span>
+              </div>
+              <input type="range" id="ch2-k-slider" min="4.0" max="30.0" step="0.5" value="12.0" />
+            </div>
+
+            <div class="control-group" id="ch2-freq-group" style="display:none;">
+              <div class="control-header">
+                <label class="control-label" for="ch2-freq-slider">加振角周波数 ω [rad/s]</label>
+                <span class="control-val" id="ch2-freq-val">2.8 rad/s</span>
+              </div>
+              <input type="range" id="ch2-freq-slider" min="0.5" max="8.0" step="0.1" value="2.8" />
+            </div>
+
+            <button type="button" class="btn btn-outline btn-sm" id="ch2-reset-btn">初期状態から再実行 ↺</button>
+
+            <div class="formula-box formula-box--accent" id="ch2-eq-box">
+              1.5 ẍ + 1.2 ẋ + 12.0 x = F(t)<br />
+              G(s) = 1 / (1.5s² + 1.2s + 12.0)
+            </div>
+          </div>
+
+          <div class="viz-col">
+            <div class="canvas-box">
+              <div class="canvas-box-head">
+                <span class="canvas-box-title">ばね-マス-ダンパ系（RLC直列回路と完全に同じ微分方程式！）</span>
+                <span class="status-pill status-pill--info" id="ch2-mode-badge">固有角周波数 ωn = 2.83 rad/s</span>
+              </div>
+              <canvas class="plot-canvas plot-canvas--tall" id="ch2-canvas" aria-label="ばね-マス-ダンパ物理モデルと変位波形"></canvas>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">固有角周波数 ωn = √(k/m)</span>
+                <span class="kpi-value" id="ch2-wn">2.83 rad/s</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">減衰比 ζ = c / (2√mk)</span>
+                <span class="kpi-value" id="ch2-zeta">0.141</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">定常ゲイン G(0) = 1/k</span>
+                <span class="kpi-value" id="ch2-dc">0.083 m/N</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">電気回路アナロジー</span>
+                <span class="kpi-value" style="font-size:0.84rem;">m↔L, c↔R, k↔1/C</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Essential Laplace Transform Table -->
+        <div class="panel panel-pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <div>
+              <h3 style="font-size:1.05rem;">必須ラプラス変換ペア＆重要定理リファレンス</h3>
+              <p style="font-size:0.82rem;">定義：<span class="mono">F(s) = ℒ{f(t)} = ∫₀^∞ f(t) e^(−st) dt</span></p>
+            </div>
+            <div class="tab-group" id="laplace-filter-tabs">
+              <button type="button" class="tab-btn is-active" data-cat="all">すべて (12)</button>
+              <button type="button" class="tab-btn" data-cat="signal">基本信号</button>
+              <button type="button" class="tab-btn" data-cat="property">重要法則・定理</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>名称</th>
+                  <th>時間領域 f(t)</th>
+                  <th>s領域 F(s)</th>
+                  <th>制御工学での物理的意味</th>
+                </tr>
+              </thead>
+              <tbody id="laplace-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 03: Time Response & Interactive s-Plane Pole Placement
+         ==================================================================== -->
+    <section class="chapter" id="time-response">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 03 · TIME RESPONSE &amp; POLE-ZERO GEOMETRY</p>
+          <h2 class="chapter-title">時間応答と s平面の極配置（ドラッグ実験室）</h2>
+          <p class="chapter-lead">
+            制御工学で最も美しい事実のひとつは、<strong>複素 s平面上の「極（×）」の座標を見た瞬間に時間応答の波形がすべてわかる</strong>ことです。左へ行くほど速く減衰し、上下に離れるほど速く振動し、虚軸を越えて右半平面へ出た瞬間に発散します。下の s平面上の極（×）をマウスや指で直接ドラッグして確かめてみてください。
+          </p>
+        </div>
+
+        <div class="panel panel-pad mb-20">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <span style="font-size:0.84rem;font-weight:700;color:var(--text);">代表的な応答パターン（ワンクリック再現）</span>
+            <span class="status-pill status-pill--info" id="ch3-regime-badge">不足減衰 (Underdamped)</span>
+          </div>
+          <div class="preset-row" id="ch3-presets"></div>
+        </div>
+
+        <div class="grid-2 mb-20">
+          <!-- Left: Interactive Draggable s-Plane -->
+          <div class="canvas-box">
+            <div class="canvas-box-head">
+              <span class="canvas-box-title">複素 s平面（極 × を直接ドラッグできます）</span>
+              <span class="mono" style="font-size:0.76rem;color:var(--accent-ink);" id="ch3-pole-coord">s = −1.20 ± 2.75j</span>
+            </div>
+            <canvas class="plot-canvas plot-canvas--tall plot-canvas--interactive" id="ch3-splane-canvas" aria-label="ドラッグ可能なs平面極配置図"></canvas>
+          </div>
+
+          <!-- Right: Synchronized Step Response -->
+          <div class="canvas-box">
+            <div class="canvas-box-head">
+              <span class="canvas-box-title">単位ステップ応答 y(t)（緑帯＝±2%整定帯）</span>
+              <span class="mono" style="font-size:0.74rem;color:var(--text-muted);" id="ch3-tf-text">G(s) = ωn² / (s² + 2ζωn s + ωn²)</span>
+            </div>
+            <canvas class="plot-canvas plot-canvas--tall" id="ch3-step-canvas" aria-label="2次遅れ系の単位ステップ応答グラフ"></canvas>
+          </div>
+        </div>
+
+        <!-- Sliders + Metrics Strip -->
+        <div class="panel panel-pad">
+          <div class="grid-3 mb-16">
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="ch3-zeta-slider">減衰比 ζ</label>
+                <span class="control-val" id="ch3-zeta-val">0.40</span>
+              </div>
+              <input type="range" id="ch3-zeta-slider" min="-0.3" max="2.0" step="0.01" value="0.40" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="ch3-wn-slider">固有角周波数 ωn [rad/s]</label>
+                <span class="control-val" id="ch3-wn-val">3.00 rad/s</span>
+              </div>
+              <input type="range" id="ch3-wn-slider" min="0.8" max="5.0" step="0.05" value="3.00" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="ch3-zero-select">追加零点（Zero）の効果</label>
+                <span class="control-val" id="ch3-zero-val">なし</span>
+              </div>
+              <select class="select-field" id="ch3-zero-select">
+                <option value="none">零点なし（標準2次系）</option>
+                <option value="lhp">左半平面零点 s = −2.0（応答高速化＆超過増大）</option>
+                <option value="rhp">右半平面零点 s = +2.0（非最小位相・逆応答！）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">立ち上がり時間 Tr (10→90%)</span>
+              <span class="kpi-value" id="ch3-kpi-tr">0.49 s</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">ピーク時間 Tp</span>
+              <span class="kpi-value" id="ch3-kpi-tp">1.14 s</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">最大オーバーシュート Mp</span>
+              <span class="kpi-value" id="ch3-kpi-mp">25.4 %</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">2%整定時間 Ts ≈ 4/(ζωn)</span>
+              <span class="kpi-value" id="ch3-kpi-ts">3.32 s</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">減衰の目安</span>
+              <span class="kpi-value" style="font-size:0.84rem;" id="ch3-kpi-note">ζ=0.707 で Mp≈4.3%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: HisatorNotebook (PR · 広告)
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <img class="sponsor-logo" src="./assets/hisator-logo.png" width="68" height="68" alt="HisatorNotebook 公式アイコン" decoding="async" />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">制御工学のブロック線図ノート・論文PDF・講義動画・資格対策を、1つのアプリに。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、マインドマップ・自由ノート・PDF直接書き込み・広告なしの動画学習・3大AI連携（ChatGPT / Gemini / Claude）と317資格試験対策を1画面に統合したオールインワン・ワークスペース。ラプラス変換表や伝達関数の体系整理、技術士・電験・計装士などの資格学習に最適です。
+            </p>
+            <ul class="sponsor-features">
+              <li>マインドマップ ＆ 自由ノート</li>
+              <li>PDF直接書き込み ＆ 動画メモ</li>
+              <li>3大AI連携 ＆ 317資格試験対策</li>
+              <li>4画面分割ワークスペース</li>
+            </ul>
+          </div>
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         CHAPTER 04: Stability Criteria (Routh-Hurwitz) & Root Locus
+         ==================================================================== -->
+    <section class="chapter chapter--tinted" id="stability">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 04 · STABILITY &amp; ROOT LOCUS</p>
+          <h2 class="chapter-title">安定判別（ラウス・フルビッツ）と根軌跡法</h2>
+          <p class="chapter-lead">
+            フィードバック制御には最大の落とし穴があります——<strong>ゲインを上げすぎると系が自ら発振・暴走する</strong>ことです。高次方程式を解かずに安定性を即座に判定する<strong>ラウス・フルビッツの安定判別法</strong>と、ゲイン <span class="mono">K</span> を増やしたときの閉ループ極の移動経路を追う<strong>根軌跡法</strong>を実験しましょう。
+          </p>
+        </div>
+
+        <!-- Part A: Interactive Routh-Hurwitz Live Table -->
+        <div class="panel panel-pad mb-24">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <div>
+              <h3 style="font-size:1.06rem;">ラウス・フルビッツ安定判別 リアルタイム計算機</h3>
+              <p style="font-size:0.82rem;">特性方程式 <span class="mono">a₃s³ + a₂s² + a₁s + a₀ = 0</span> の第1列の符号変化回数 ＝ 右半平面（不安定）極の個数！</p>
+            </div>
+            <div class="preset-row" id="routh-presets"></div>
+          </div>
+
+          <div class="grid-2" style="align-items:start;">
+            <div class="controls-col">
+              <div class="formula-box formula-box--accent" id="routh-poly-display">1.0 s³ + 6.0 s² + 11.0 s + 6.0 = 0</div>
+              <div class="grid-2">
+                <div class="control-group">
+                  <div class="control-header">
+                    <label class="control-label" for="routh-a3">係数 a₃</label>
+                    <span class="control-val" id="routh-a3-val">1.0</span>
+                  </div>
+                  <input type="range" id="routh-a3" min="0.5" max="5" step="0.5" value="1" />
+                </div>
+                <div class="control-group">
+                  <div class="control-header">
+                    <label class="control-label" for="routh-a2">係数 a₂</label>
+                    <span class="control-val" id="routh-a2-val">6.0</span>
+                  </div>
+                  <input type="range" id="routh-a2" min="-4" max="10" step="0.5" value="6" />
+                </div>
+                <div class="control-group">
+                  <div class="control-header">
+                    <label class="control-label" for="routh-a1">係数 a₁</label>
+                    <span class="control-val" id="routh-a1-val">11.0</span>
+                  </div>
+                  <input type="range" id="routh-a1" min="-6" max="16" step="0.5" value="11" />
+                </div>
+                <div class="control-group">
+                  <div class="control-header">
+                    <label class="control-label" for="routh-a0">係数 a₀</label>
+                    <span class="control-val" id="routh-a0-val">6.0</span>
+                  </div>
+                  <input type="range" id="routh-a0" min="-8" max="20" step="0.5" value="6" />
+                </div>
+              </div>
+              <p style="font-size:0.8rem;color:var(--text-muted);">
+                3次系の安定必要十分条件（全係数正）：<span class="mono">a₂ · a₁ &gt; a₃ · a₀</span>
+              </p>
+            </div>
+
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <span class="status-pill status-pill--stable" id="routh-verdict-badge">漸近安定</span>
+                <span class="mono" style="font-size:0.78rem;color:var(--text-muted);" id="routh-sign-count">符号変化：0 回</span>
+              </div>
+              <div class="table-wrap mb-12">
+                <table class="routh-table" aria-label="ラウス配列テーブル">
+                  <tbody id="routh-tbody"></tbody>
+                </table>
+              </div>
+              <div class="formula-box" style="font-size:0.8rem;" id="routh-roots-box">実際の閉ループ極：−1.00, −2.00, −3.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: Interactive Root Locus Explorer -->
+        <div class="workbench">
+          <div class="panel panel-pad controls-col">
+            <div>
+              <h3 style="font-size:1.04rem;margin-bottom:4px;">根軌跡法シミュレーター（Root Locus）</h3>
+              <p style="font-size:0.82rem;">ゲイン K を増やしたとき、閉ループ極（●）がどう動き、いつ虚軸を越えて発散するか観察しましょう。</p>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="rl-plant-select">開ループ伝達関数 G(s)</label>
+              <select class="select-field" id="rl-plant-select"></select>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="rl-k-slider">ループゲイン K</label>
+                <span class="control-val" id="rl-k-val">6.0</span>
+              </div>
+              <input type="range" id="rl-k-slider" min="0.1" max="35" step="0.2" value="6.0" />
+            </div>
+
+            <div class="formula-box formula-box--accent" id="rl-formula-box"></div>
+            <div id="rl-status-wrap">
+              <span class="status-pill status-pill--stable" id="rl-status-badge">安定（全極が左半平面）</span>
+            </div>
+            <p style="font-size:0.82rem;line-height:1.7;" id="rl-insight"></p>
+            <div class="formula-box" style="font-size:0.78rem;" id="rl-poles-box"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="canvas-box">
+              <div class="canvas-box-head">
+                <span class="canvas-box-title">根軌跡（× 開ループ極 / ○ 零点 / ● 閉ループ極）</span>
+              </div>
+              <canvas class="plot-canvas plot-canvas--tall" id="rl-locus-canvas" aria-label="根軌跡図"></canvas>
+            </div>
+
+            <div class="canvas-box">
+              <div class="canvas-box-head">
+                <span class="canvas-box-title">現在のゲイン K での閉ループステップ応答</span>
+              </div>
+              <canvas class="plot-canvas plot-canvas--tall" id="rl-step-canvas" aria-label="根軌跡の現在のKに対するステップ応答"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 05: Frequency Response, Bode Plot & Nyquist Plot
+         ==================================================================== -->
+    <section class="chapter" id="frequency">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 05 · FREQUENCY DOMAIN ANALYSIS</p>
+          <h2 class="chapter-title">周波数応答・ボード線図・ナイキスト線図</h2>
+          <p class="chapter-lead">
+            システムにさまざまな周波数 <span class="mono">ω</span> の正弦波を入れたときの「振幅の倍率（ゲイン [dB]）」と「時間的なズレ（位相 [deg]）」を調べるのが周波数応答法です。実機テストだけでモデル化でき、さらに<strong>ゲイン余裕・位相余裕</strong>から「あとどれだけ余裕があるか」を定量評価できる実務最強の設計武器です。
+          </p>
+        </div>
+
+        <div class="workbench">
+          <div class="panel panel-pad controls-col">
+            <div>
+              <h3 style="font-size:1.04rem;margin-bottom:4px;">周波数応答ワークベンチ</h3>
+              <p style="font-size:0.82rem;">プリセットを選び、無駄時間や位相進み補償を操作して、ボード線図とナイキスト線図の連動を確認しましょう。</p>
+            </div>
+
+            <div class="preset-row" id="freq-presets"></div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="freq-k-slider">ループゲイン K</label>
+                <span class="control-val" id="freq-k-val">1.50</span>
+              </div>
+              <input type="range" id="freq-k-slider" min="0.2" max="8.0" step="0.1" value="1.5" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="freq-wn-slider">折点／固有角周波数 ωn</label>
+                <span class="control-val" id="freq-wn-val">4.0 rad/s</span>
+              </div>
+              <input type="range" id="freq-wn-slider" min="1.0" max="10.0" step="0.2" value="4.0" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="freq-zeta-slider">減衰比 ζ（2次要素）</label>
+                <span class="control-val" id="freq-zeta-val">0.55</span>
+              </div>
+              <input type="range" id="freq-zeta-slider" min="0.12" max="1.2" step="0.02" value="0.55" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="freq-delay-slider">無駄時間 L [s]（e^−Ls）</label>
+                <span class="control-val" id="freq-delay-val">0.00 s</span>
+              </div>
+              <input type="range" id="freq-delay-slider" min="0" max="1.0" step="0.02" value="0" />
+            </div>
+
+            <label class="toggle-label">
+              <input type="checkbox" id="freq-lead-toggle" />
+              位相進み補償器 0.65(1+0.60s)/(1+0.12s) を直列挿入
+            </label>
+
+            <div class="formula-box" style="font-size:0.78rem;" id="freq-desc-box"></div>
+
+            <div>
+              <span class="status-pill status-pill--stable" id="freq-health-badge">良好な安定余裕</span>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">位相余裕 PM (目安 40〜60°)</span>
+                <span class="kpi-value" id="freq-pm">62.8°</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">ゲイン余裕 GM (目安 ≥6 dB)</span>
+                <span class="kpi-value" id="freq-gm">9.3 dB</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">ゲイン交差 ω_gc</span>
+                <span class="kpi-value" id="freq-wgc">1.58 rad/s</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">位相交差 ω_pc</span>
+                <span class="kpi-value" id="freq-wpc">4.00 rad/s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="viz-col">
+            <div class="canvas-box">
+              <div class="canvas-box-head">
+                <span class="canvas-box-title">ボード線図（上：ゲイン dB / 下：位相 deg）</span>
+                <span style="font-size:0.74rem;color:var(--text-muted);">−180°線（赤破線）との距離が位相余裕</span>
+              </div>
+              <canvas class="plot-canvas plot-canvas--tall" id="freq-bode-canvas" aria-label="ボード線図"></canvas>
+            </div>
+
+            <div class="canvas-box">
+              <div class="canvas-box-head">
+                <span class="canvas-box-title">ナイキスト線図（複素平面 L(jω) と危険点 (−1, j0)）</span>
+                <span style="font-size:0.74rem;color:var(--text-muted);">実線：ω&gt;0 / 破線：ω&lt;0 / 橙円：|L|=1</span>
+              </div>
+              <canvas class="plot-canvas plot-canvas--md" id="freq-nyquist-canvas" aria-label="ナイキスト線図"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 06: Practical PID Control Tuning Lab
+         ==================================================================== -->
+    <section class="chapter chapter--tinted" id="pid">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 06 · PRACTICAL PID TUNING LAB</p>
+          <h2 class="chapter-title">PID制御の実践チューニング実験室</h2>
+          <p class="chapter-lead">
+            工場・空調・ドローン・自動車など実世界の制御ループの9割以上で使われる<strong>PID制御</strong>。<strong>P（現在のズレ）</strong>・<strong>I（過去のズレの蓄積）</strong>・<strong>D（未来の勢いの予測）</strong>の3要素に加え、現場で必ず直面する「外乱」「アクチュエータ飽和」「積分ワインドアップ」「センサノイズ」までリアルに体験できます。
+          </p>
+        </div>
+
+        <div class="formula-box formula-box--accent mb-20">
+          u(t) = Kp · e(t)  +  Ki · ∫₀ᵗ e(τ) dτ  +  Kd · de(t)/dt   （実機では微分キック回避のため微分先行型 −Kd·dy/dt ＋ ローパスフィルタを使用）
+        </div>
+
+        <div class="workbench workbench--wide">
+          <div class="panel panel-pad controls-col">
+            <div class="control-group">
+              <label class="control-label" for="pid-plant-select">制御対象（プラント）を選ぶ</label>
+              <select class="select-field" id="pid-plant-select"></select>
+              <p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;" id="pid-plant-desc"></p>
+            </div>
+
+            <div>
+              <span style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;">チューニング・プリセット</span>
+              <div class="preset-row" id="pid-presets"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="pid-kp-slider">比例ゲイン Kp（速さ・ばね剛性）</label>
+                <span class="control-val" id="pid-kp-val">4.20</span>
+              </div>
+              <input type="range" id="pid-kp-slider" min="0" max="12" step="0.1" value="4.2" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="pid-ki-slider">積分ゲイン Ki（定常偏差をゼロに）</label>
+                <span class="control-val" id="pid-ki-val">3.80</span>
+              </div>
+              <input type="range" id="pid-ki-slider" min="0" max="18" step="0.1" value="3.8" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="pid-kd-slider">微分ゲイン Kd（ブレーキ・振動抑制）</label>
+                <span class="control-val" id="pid-kd-val">1.05</span>
+              </div>
+              <input type="range" id="pid-kd-slider" min="0" max="4.5" step="0.05" value="1.05" />
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
+              <label class="toggle-label">
+                <input type="checkbox" id="pid-dist-toggle" checked />
+                途中でステップ負荷外乱を投入する
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="pid-sat-toggle" checked />
+                アクチュエータ操作量飽和（±u_max）を有効化
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="pid-aw-toggle" checked />
+                アンチワインドアップ保護（飽和時に積分停止）
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="pid-noise-toggle" />
+                センサ観測ノイズを重畳（D項のノイズ増幅を確認）
+              </label>
+            </div>
+          </div>
+
+          <div class="viz-col">
+            <div class="canvas-box">
+              <div class="canvas-box-head">
+                <span class="canvas-box-title">制御量 y(t) と目標値 r(t)</span>
+                <span class="mono" style="font-size:0.75rem;color:var(--text-muted);" id="pid-plant-eq"></span>
+              </div>
+              <canvas class="plot-canvas plot-canvas--md" id="pid-out-canvas" aria-label="PID制御の出力応答波形"></canvas>
+            </div>
+
+            <div class="canvas-box">
+              <div class="canvas-box-head">
+                <span class="canvas-box-title">操作量 u(t) と P / I / D 各項の内訳</span>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--accent);"></span>総操作量 u</span>
+                  <span class="legend-item"><span class="legend-swatch legend-swatch--dashed" style="color:var(--amber);"></span>P項</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--emerald);"></span>I項</span>
+                  <span class="legend-item"><span class="legend-swatch legend-swatch--dashed" style="color:var(--crimson);"></span>D項</span>
+                </div>
+              </div>
+              <canvas class="plot-canvas plot-canvas--sm" id="pid-effort-canvas" aria-label="PID各成分の操作量波形"></canvas>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">立ち上がり Tr</span>
+                <span class="kpi-value" id="pid-kpi-tr">0.51 s</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">オーバーシュート Mp</span>
+                <span class="kpi-value" id="pid-kpi-mp">6.9 %</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">整定時間 Ts</span>
+                <span class="kpi-value" id="pid-kpi-ts">2.32 s</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">最終定常偏差 |e_∞|</span>
+                <span class="kpi-value" id="pid-kpi-ess">0.001</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">誤差面積 IAE</span>
+                <span class="kpi-value" id="pid-kpi-iae">0.57</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 07: Modern Control Theory & Real-Time LQR Inverted Pendulum
+         ==================================================================== -->
+    <section class="chapter" id="modern">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 07 · MODERN CONTROL &amp; LQR OPTIMAL REGULATOR</p>
+          <h2 class="chapter-title">現代制御理論と倒立振子 LQR リアルタイム実験室</h2>
+          <p class="chapter-lead">
+            手のひらの上にほうきを逆さに立てる<strong>倒立振子</strong>は、開ループで完全に不安定なうえ「台車位置 <span class="mono">x</span>」と「振子角度 <span class="mono">θ</span>」の2つを1つの力 <span class="mono">u</span> で同時に制御する多変数問題です。状態方程式 <span class="mono">ẋ = Ax + Bu</span> と<strong>最適レギュレータ（LQR）</strong>を使い、リッカチ方程式をブラウザ内でリアルタイムに解いて倒立を維持させましょう！
+          </p>
+        </div>
+
+        <div class="workbench workbench--wide mb-24">
+          <div class="panel panel-pad controls-col">
+            <div>
+              <h3 style="font-size:1.04rem;margin-bottom:4px;">LQR 重み設計（リッカチ方程式リアルタイム求解）</h3>
+              <p style="font-size:0.82rem;">評価関数 <span class="mono">J = ∫(xᵀQx + R u²)dt</span> の重みを変えると、最適フィードバックゲイン <span class="mono">K</span> が即座に再計算されます。</p>
+            </div>
+
+            <div class="preset-row" id="lqr-presets"></div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="lqr-qth-slider">角度ペナルティ Q_θ（倒れにくさ重視）</label>
+                <span class="control-val" id="lqr-qth-val">60</span>
+              </div>
+              <input type="range" id="lqr-qth-slider" min="10" max="240" step="5" value="60" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="lqr-qx-slider">位置ペナルティ Q_x（目標位置へ戻る強さ）</label>
+                <span class="control-val" id="lqr-qx-val">4.0</span>
+              </div>
+              <input type="range" id="lqr-qx-slider" min="1" max="25" step="1" value="4" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="lqr-r-slider">操作エネルギー重み R（大きいほど省エネ）</label>
+                <span class="control-val" id="lqr-r-val">0.40</span>
+              </div>
+              <input type="range" id="lqr-r-slider" min="0.06" max="4.5" step="0.02" value="0.40" />
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
+              <button type="button" class="btn btn-danger btn-sm" id="lqr-push-left">← 左へ衝撃</button>
+              <button type="button" class="btn btn-danger btn-sm" id="lqr-push-right">右へ衝撃 →</button>
+              <button type="button" class="btn btn-outline btn-sm" id="lqr-target-btn">目標位置 x* 切替</button>
+              <button type="button" class="btn btn-outline btn-sm" id="lqr-reset-btn">初期角度 12° リセット</button>
+            </div>
+
+            <div class="formula-box formula-box--accent" style="font-size:0.78rem;" id="lqr-gain-box">
+              u = −K(x − x*)<br />
+              K = [−2.95, −5.20, −48.60, −12.71]
+            </div>
+          </div>
+
+          <div class="viz-col">
+            <div class="canvas-box">
+              <div class="canvas-box-head">
+                <span class="canvas-box-title">非線形・台車型倒立振子（60fps RK4物理演算）</span>
+                <span class="status-pill status-pill--stable" id="lqr-status-badge">LQR 倒立安定化中</span>
+              </div>
+              <canvas class="plot-canvas plot-canvas--tall" id="lqr-canvas" aria-label="LQR最適制御による倒立振子シミュレーション"></canvas>
+              <div class="telemetry-strip">
+                <div class="tele-cell">
+                  <span class="tele-label">振子角 θ</span>
+                  <span class="tele-val" id="lqr-val-th">0.0°</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-label">台車位置 x</span>
+                  <span class="tele-val" id="lqr-val-x">0.00 m</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-label">制御力 u(t)</span>
+                  <span class="tele-val" id="lqr-val-u">0.0 N</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-label">状態次元</span>
+                  <span class="tele-val">x ∈ ℝ⁴</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Modern Control Pillars -->
+        <div class="grid-3">
+          <article class="panel concept-card">
+            <span class="concept-tag">PILLAR 01 · CONTROLLABILITY</span>
+            <h3>可制御性と極配置</h3>
+            <div class="formula-box" style="font-size:0.79rem;">rank [B, AB, …, A^(n−1)B] = n</div>
+            <p>
+              入力 <span class="mono">u</span> からすべての内部状態を動かせる（可制御）ならば、状態フィードバック <span class="mono">u = −Kx</span> で閉ループの極を望みの位置へ自由に配置できます。
+            </p>
+          </article>
+          <article class="panel concept-card">
+            <span class="concept-tag">PILLAR 02 · OBSERVABILITY &amp; KALMAN</span>
+            <h3>可観測性とカルマンフィルタ</h3>
+            <div class="formula-box" style="font-size:0.79rem;">x̂̇ = Ax̂ + Bu + L(y − Cx̂)</div>
+            <p>
+              すべての状態にセンサを付けられなくても、系が可観測ならオブザーバや<strong>カルマンフィルタ</strong>が出力履歴から角速度・位置をノイズ除去しつつリアルタイム推定します。
+            </p>
+          </article>
+          <article class="panel concept-card">
+            <span class="concept-tag">PILLAR 03 · SEPARATION PRINCIPLE</span>
+            <h3>分離定理と現代の応用</h3>
+            <div class="formula-box" style="font-size:0.79rem;">eig(CL) = eig(A−BK) ∪ eig(A−LC)</div>
+            <p>
+              線形系では「最適制御器 <span class="mono">K</span> の設計」と「最適推定器 <span class="mono">L</span> の設計」を完全に独立して行えます（LQG制御）。これがロケット姿勢制御や自律ドローンの基礎です。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 08: Interactive Quiz & Searchable Glossary
+         ==================================================================== -->
+    <section class="chapter chapter--tinted" id="quiz-glossary">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">PRACTICE &amp; REFERENCE · QUIZ &amp; GLOSSARY</p>
+          <h2 class="chapter-title">理解度チェッククイズ ＆ 制御工学用語辞書</h2>
+          <p class="chapter-lead">
+            全14問の4択クイズで制御工学の重要ポイントを確認し、42語の検索可能なリファレンス辞書で定義と数式をいつでも振り返れます。
+          </p>
+        </div>
+
+        <!-- Quiz Card -->
+        <div class="panel quiz-shell mb-24" id="quiz-section">
+          <div class="quiz-top">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="status-pill status-pill--info" id="quiz-cat-badge">基礎・フィードバック</span>
+              <span class="mono" style="font-size:0.84rem;font-weight:700;" id="quiz-counter">問題 1 / 14</span>
+            </div>
+            <span class="mono" style="font-size:0.84rem;font-weight:700;color:var(--emerald);" id="quiz-score-badge">正解数：0</span>
+          </div>
+
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+
+          <div id="quiz-body">
+            <p class="quiz-question" id="quiz-question-text"></p>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="quiz-feedback" id="quiz-feedback" hidden></div>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="quiz-restart-btn">最初からやり直す</button>
+              <button type="button" class="btn btn-primary btn-sm" id="quiz-next-btn" disabled>次の問題へ →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glossary -->
+        <div>
+          <div class="glossary-toolbar">
+            <div class="tab-group" id="glossary-cat-tabs">
+              <button type="button" class="tab-btn is-active" data-cat="all">すべて</button>
+              <button type="button" class="tab-btn" data-cat="基礎">基礎</button>
+              <button type="button" class="tab-btn" data-cat="モデリング">モデリング</button>
+              <button type="button" class="tab-btn" data-cat="時間応答">時間応答</button>
+              <button type="button" class="tab-btn" data-cat="安定判別">安定判別</button>
+              <button type="button" class="tab-btn" data-cat="周波数応答">周波数応答</button>
+              <button type="button" class="tab-btn" data-cat="PID制御">PID制御</button>
+              <button type="button" class="tab-btn" data-cat="現代制御">現代制御</button>
+            </div>
+            <input
+              type="search"
+              class="input-field glossary-search"
+              id="glossary-search-input"
+              placeholder="用語・英名・記号で絞り込み…"
+              aria-label="制御工学用語辞書を検索"
+            />
+          </div>
+
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: Compact PR Strip before Footer
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img class="sponsor-compact-logo" src="./assets/hisator-logo.png" width="46" height="46" alt="HisatorNotebook" decoding="async" />
+            <div class="sponsor-compact-text">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size:0.76rem;color:var(--text-muted);">Windows / Android 対応</span>
+              </div>
+              <h3>学んだ制御工学を「自分だけの知識マップ」に整理しませんか？ — HisatorNotebook</h3>
+              <p>マインドマップ・PDF書き込み・動画メモ・3大AI・317資格試験対策を1つに統合。無料で始められます。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-warm btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com を見る ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================================================================
+       Site Footer with Real-Time Visitor Counter Panel
+       ====================================================================== -->
+  <footer class="site-footer" id="visitor-counter">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="30" height="30" alt="" />
+            <span class="brand-text">
+              <span class="brand-title">制御工学アトラス</span>
+              <span class="brand-sub">Control Engineering Atlas</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            フィードバック制御・ラプラス変換・伝達関数・s平面の極配置・ラウス安定判別・根軌跡・ボード＆ナイキスト線図・PIDチューニング・現代制御（LQR倒立振子）まで、制御工学の本質を動くリアルタイムシミュレーションと図解でまとめた無料Web学習サイトです。
+          </p>
+        </div>
+
+        <!-- Visitor Counter Panel -->
+        <div class="visitor-counter-panel" aria-label="来客数カウンター">
+          <div class="vc-box">
+            <span class="vc-box-label">
+              <span class="vc-live-dot" id="vc-status-dot" aria-hidden="true"></span>
+              累計来客数
+            </span>
+            <span class="vc-box-num mono" id="footer-visitor-count">---</span>
+            <span class="vc-box-sub" id="vc-status-note">リアルタイム集計中</span>
+          </div>
+          <div class="vc-box">
+            <span class="vc-box-label">あなたの訪問回数</span>
+            <span class="vc-box-num mono" id="personal-visit-count">1</span>
+            <span class="vc-box-sub">このブラウザでの記録</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 制御工学アトラス (Control Engineering Atlas). All rights reserved.</span>
+        <div class="footer-links">
+          <a
+            class="footer-ad-link"
+            id="footer-ad-link"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            <img src="./assets/hisator-logo.png" width="18" height="18" alt="" decoding="async" />
+            <span>HisatorNotebook</span>
+            <span class="sponsor-pr-badge" style="font-size:0.62rem;padding:1px 5px;">広告</span>
+          </a>
+          <a href="https://github.com/PG-Darksan/control-engineering" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#top">ページ先頭へ ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="search-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-label" hidden>
+    <div class="search-modal">
+      <div class="search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label class="sr-only" for="global-search-input" id="search-modal-label">サイト内を検索</label>
+        <input type="text" id="global-search-input" placeholder="章・理論・用語を検索（例：ボード線図、PID、LQR、位相余裕、ラウス…）" autocomplete="off" />
+        <button type="button" class="icon-btn" id="close-search-btn" style="height:28px;padding:0 8px;font-size:0.74rem;">ESC</button>
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-top" id="back-to-top-btn" aria-label="ページの先頭へ戻る">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="./data.js"></script>
+  <script src="./sims.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
