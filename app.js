@@ -853,11 +853,11 @@
         else if (ratio >= 0.75) rank = "Aランク：実務制御エンジニア";
         else if (ratio >= 0.5) rank = "Bランク：古典制御クリア";
 
-        qText.textContent = `お疲れさまでした！ ${total}問中 ${score}問正解（${Math.round(ratio * 100)}%） — ${rank}`;
+        qText.textContent = `${total}問中 ${score}問正解（${Math.round(ratio * 100)}%） — ${rank}`;
         optionsWrap.innerHTML = "";
         feedbackEl.hidden = false;
         feedbackEl.innerHTML =
-          "間違えた分野のシミュレーターに戻って、極の動きやボード線図・PIDゲインを実際に動かしてみると一気に定着します。";
+          "間違えた分野のシミュレーターで、極の動きやボード線図・PIDゲインを動かして確認";
         nextBtn.disabled = true;
         nextBtn.textContent = "完了";
         return;
@@ -939,7 +939,7 @@
       });
 
       if (!filtered.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1;padding:18px;color:var(--text-muted);">該当する用語が見つかりませんでした。</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1;padding:18px;color:var(--text-muted);">該当する用語なし</p>`;
         return;
       }
 
@@ -1023,7 +1023,7 @@
 
       const sliced = items.slice(0, 14);
       if (!sliced.length) {
-        resultsEl.innerHTML = `<p style="padding:16px;font-size:0.86rem;color:var(--text-muted);">一致する項目がありませんでした。</p>`;
+        resultsEl.innerHTML = `<p style="padding:16px;font-size:0.86rem;color:var(--text-muted);">一致する項目なし</p>`;
         return;
       }
 

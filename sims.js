@@ -1196,7 +1196,7 @@
     let verdict = "漸近安定（すべての極が左半平面 Re(s) < 0）";
     if (rhpCount > 0) {
       status = "unstable";
-      verdict = `不安定（右半平面に不安定極が ${rhpCount} 個存在）`;
+      verdict = `不安定（右半平面に不安定極 ${rhpCount} 個）`;
     } else if (jwCount > 0 || Math.abs(b1) < 1e-4 || Math.abs(c0) < 1e-4) {
       status = "marginal";
       verdict = "臨界安定（虚軸上に極が存在 — 持続振動または積分極）";

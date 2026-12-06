@@ -6,12 +6,12 @@
   <title>制御工学アトラス — フィードバック・ラプラス変換・ボード線図・PID・LQR倒立振子を動くシミュレーターで学ぶ</title>
   <meta
     name="description"
-    content="制御工学の本質を直感的に学べるインタラクティブ学習Webサイト。フィードバック制御、ラプラス変換、伝達関数、s平面の極配置、ラウス安定判別、根軌跡、ボード＆ナイキスト線図、PIDチューニング、現代制御（状態空間・LQR倒立振子）を動くシミュレーター・演習クイズ・用語辞書で体系解説。"
+    content="制御工学を動かして学べる学習サイト。フィードバック制御、ラプラス変換、伝達関数、s平面の極配置、ラウス安定判別、根軌跡、ボード＆ナイキスト線図、PIDチューニング、現代制御（状態空間・LQR倒立振子）をシミュレーター・演習クイズ・用語辞書で解説"
   />
   <meta property="og:title" content="制御工学アトラス (Control Engineering Atlas)" />
   <meta
     property="og:description"
-    content="測り、比べ、戻す。フィードバック・時間応答・ボード線図・PID・LQR倒立振子を動くリアルタイムシミュレーターで体験しながら学ぶ制御工学サイト。"
+    content="測り、比べ、戻す。フィードバック・時間応答・ボード線図・PID・LQR倒立振子をリアルタイムシミュレーターで学ぶ制御工学サイト"
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pg-darksan.github.io/control-engineering/" />
@@ -119,7 +119,7 @@
           <p class="hero-eyebrow">CONTROL ENGINEERING ATLAS · CLASSICAL TO MODERN</p>
           <h1 class="hero-title">測り、比べ、戻す。<br />不確実な世界を思い通りに操る科学。</h1>
           <p class="hero-lead">
-            時速300kmで静かに走る新幹線、突風の中でホバリングするドローン、垂直着陸するロケット、ナノメートル単位で位置を決める半導体露光装置——これらを支える「見えない頭脳」が制御工学です。フィードバックの原理からラプラス変換、s平面の極、ボード線図、PIDチューニング、そしてLQR最適制御による倒立振子まで、手で動かせるリアルタイム実験室で本質を掴みましょう。
+            時速300kmで静かに走る新幹線、突風の中でホバリングするドローン、垂直着陸するロケット、ナノメートル単位で位置を決める半導体露光装置。これらを支える「見えない頭脳」が制御工学。フィードバックの原理からラプラス変換、s平面の極、ボード線図、PIDチューニング、LQR最適制御による倒立振子まで、手で動かせるリアルタイム実験室で学ぶ
           </p>
           <div class="hero-cta-row">
             <a class="btn btn-primary" href="#overview">第1章から学ぶ ↓</a>
@@ -192,7 +192,7 @@
           <p class="chapter-eyebrow">CHAPTER 01 · FEEDBACK ARCHITECTURE</p>
           <h2 class="chapter-title">制御工学の全体像とフィードバックの本質</h2>
           <p class="chapter-lead">
-            制御とは「出力 <span class="mono">y(t)</span> を望みの目標 <span class="mono">r(t)</span> に一致させ続ける技術」です。予測だけで動かす<strong>開ループ制御</strong>は向かい風（外乱）や経年劣化（モデル誤差）に無力ですが、結果を測って戻す<strong>負帰還（ネガティブフィードバック）</strong>は、不確実な現実世界で驚異的なロバスト性を発揮します。
+            制御とは「出力 <span class="mono">y(t)</span> を望みの目標 <span class="mono">r(t)</span> に一致させ続ける技術」。予測だけで動かす<strong>開ループ制御</strong>は向かい風（外乱）や経年劣化（モデル誤差）に無力だが、結果を測って戻す<strong>負帰還（ネガティブフィードバック）</strong>は、不確実な現実世界で高いロバスト性を発揮する
           </p>
         </div>
 
@@ -309,7 +309,7 @@
           <div class="panel panel-pad controls-col">
             <div>
               <h3 style="font-size:1.02rem;margin-bottom:4px;">実験1：開ループ vs フィードバック</h3>
-              <p style="font-size:0.82rem;">モデル誤差（経年変化・積載量差）と途中外乱に対して、フィードバックがどれほど強いか比較しましょう。</p>
+              <p style="font-size:0.82rem;">モデル誤差（経年変化・積載量差）と途中外乱に対するフィードバックの強さを比較</p>
             </div>
 
             <div class="control-group">
@@ -376,21 +376,21 @@
             <span class="concept-tag">ERA 01 · CLASSICAL CONTROL</span>
             <h3>古典制御理論（1930–1950年代）</h3>
             <p>
-              ラプラス変換と伝達関数を使い、1入力1出力（SISO）系の入出力関係だけを周波数領域や s平面で解析します。ボード線図・ナイキスト線図・根軌跡・PID制御は現在も産業現場の主役です。
+              ラプラス変換と伝達関数で、1入力1出力（SISO）系の入出力関係を周波数領域や s平面で解析する。ボード線図・ナイキスト線図・根軌跡・PID制御は現在も産業現場の主役
             </p>
           </article>
           <article class="panel concept-card">
             <span class="concept-tag">ERA 02 · MODERN CONTROL</span>
             <h3>現代制御理論（1960年代〜）</h3>
             <p>
-              アポロ計画の宇宙船姿勢制御などを契機に発展。システムの内部状態ベクトル <span class="mono">x(t)</span> を行列で記述する「状態空間表現」により、多入力多出力（MIMO）・LQR最適制御・カルマンフィルタを実現しました。
+              アポロ計画の宇宙船姿勢制御などを契機に発展。システムの内部状態ベクトル <span class="mono">x(t)</span> を行列で記述する「状態空間表現」で、多入力多出力（MIMO）・LQR最適制御・カルマンフィルタを実現した
             </p>
           </article>
           <article class="panel concept-card">
             <span class="concept-tag">ERA 03 · ROBUST &amp; MPC</span>
             <h3>ロバスト制御・モデル予測制御</h3>
             <p>
-              モデル化誤差を数学的に許容する <span class="mono">H∞</span> 制御や、物理制約を守りながらリアルタイム最適化を繰り返すモデル予測制御（MPC）が、自動運転・再利用ロケット・ヒューマノイドロボットを動かしています。
+              モデル化誤差を数学的に許容する <span class="mono">H∞</span> 制御や、物理制約を守りながらリアルタイムに最適化を繰り返すモデル予測制御（MPC）が、自動運転・再利用ロケット・ヒューマノイドロボットを動かしている
             </p>
           </article>
         </div>
@@ -406,7 +406,7 @@
           <p class="chapter-eyebrow">CHAPTER 02 · MODELING &amp; LAPLACE TRANSFORM</p>
           <h2 class="chapter-title">モデリング・ラプラス変換と伝達関数</h2>
           <p class="chapter-lead">
-            ニュートンの運動方程式やキルヒホッフの法則で物理系を記述すると<strong>微分方程式</strong>が現れます。ここにラプラス変換を施すと、微積分がただの掛け算 <span class="mono">× s</span>・割り算 <span class="mono">÷ s</span> に変わり、システムの本質を「入出力の比＝<strong>伝達関数 G(s)</strong>」として自在に操れるようになります。
+            ニュートンの運動方程式やキルヒホッフの法則で物理系を記述すると<strong>微分方程式</strong>が現れる。ラプラス変換すると、微積分が掛け算 <span class="mono">× s</span>・割り算 <span class="mono">÷ s</span> に変わり、システムを「入出力の比＝<strong>伝達関数 G(s)</strong>」として扱える
           </p>
         </div>
 
@@ -415,7 +415,7 @@
           <div class="panel panel-pad controls-col">
             <div>
               <h3 style="font-size:1.02rem;margin-bottom:4px;">物理モデル ⇄ 伝達関数ラボ</h3>
-              <p style="font-size:0.82rem;">質量・粘性減衰・ばね定数を動かすと、微分方程式と伝達関数、そして物理運動が連動して変化します。</p>
+              <p style="font-size:0.82rem;">質量・粘性減衰・ばね定数を動かすと、微分方程式と伝達関数、物理運動が連動して変化</p>
             </div>
 
             <div class="tab-group" id="ch2-input-tabs">
@@ -467,7 +467,7 @@
           <div class="viz-col">
             <div class="canvas-box">
               <div class="canvas-box-head">
-                <span class="canvas-box-title">ばね-マス-ダンパ系（RLC直列回路と完全に同じ微分方程式！）</span>
+                <span class="canvas-box-title">ばね-マス-ダンパ系（RLC直列回路と同じ微分方程式）</span>
                 <span class="status-pill status-pill--info" id="ch2-mode-badge">固有角周波数 ωn = 2.83 rad/s</span>
               </div>
               <canvas class="plot-canvas plot-canvas--tall" id="ch2-canvas" aria-label="ばね-マス-ダンパ物理モデルと変位波形"></canvas>
@@ -533,7 +533,7 @@
           <p class="chapter-eyebrow">CHAPTER 03 · TIME RESPONSE &amp; POLE-ZERO GEOMETRY</p>
           <h2 class="chapter-title">時間応答と s平面の極配置（ドラッグ実験室）</h2>
           <p class="chapter-lead">
-            制御工学で最も美しい事実のひとつは、<strong>複素 s平面上の「極（×）」の座標を見た瞬間に時間応答の波形がすべてわかる</strong>ことです。左へ行くほど速く減衰し、上下に離れるほど速く振動し、虚軸を越えて右半平面へ出た瞬間に発散します。下の s平面上の極（×）をマウスや指で直接ドラッグして確かめてみてください。
+            制御工学で最も美しい事実のひとつは、<strong>複素 s平面上の「極（×）」の座標から時間応答の波形がすべてわかる</strong>こと。左へ行くほど速く減衰し、上下に離れるほど速く振動し、虚軸を越えて右半平面へ出ると発散する。s平面上の極（×）をマウスや指でドラッグして確かめる
           </p>
         </div>
 
@@ -632,7 +632,7 @@
           <p class="chapter-eyebrow">CHAPTER 04 · STABILITY &amp; ROOT LOCUS</p>
           <h2 class="chapter-title">安定判別（ラウス・フルビッツ）と根軌跡法</h2>
           <p class="chapter-lead">
-            フィードバック制御には最大の落とし穴があります——<strong>ゲインを上げすぎると系が自ら発振・暴走する</strong>ことです。高次方程式を解かずに安定性を即座に判定する<strong>ラウス・フルビッツの安定判別法</strong>と、ゲイン <span class="mono">K</span> を増やしたときの閉ループ極の移動経路を追う<strong>根軌跡法</strong>を実験しましょう。
+            フィードバック制御の最大の落とし穴は、<strong>ゲインを上げすぎると系が自ら発振・暴走する</strong>こと。高次方程式を解かずに安定性を判定する<strong>ラウス・フルビッツの安定判別法</strong>と、ゲイン <span class="mono">K</span> を増やしたときの閉ループ極の移動経路を追う<strong>根軌跡法</strong>を実験する
           </p>
         </div>
 
@@ -641,7 +641,7 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
             <div>
               <h3 style="font-size:1.06rem;">ラウス・フルビッツ安定判別 リアルタイム計算機</h3>
-              <p style="font-size:0.82rem;">特性方程式 <span class="mono">a₃s³ + a₂s² + a₁s + a₀ = 0</span> の第1列の符号変化回数 ＝ 右半平面（不安定）極の個数！</p>
+              <p style="font-size:0.82rem;">特性方程式 <span class="mono">a₃s³ + a₂s² + a₁s + a₀ = 0</span> の第1列の符号変化回数 ＝ 右半平面（不安定）極の個数</p>
             </div>
             <div class="preset-row" id="routh-presets"></div>
           </div>
@@ -704,7 +704,7 @@
           <div class="panel panel-pad controls-col">
             <div>
               <h3 style="font-size:1.04rem;margin-bottom:4px;">根軌跡法シミュレーター（Root Locus）</h3>
-              <p style="font-size:0.82rem;">ゲイン K を増やしたとき、閉ループ極（●）がどう動き、いつ虚軸を越えて発散するか観察しましょう。</p>
+              <p style="font-size:0.82rem;">ゲイン K を増やしたとき、閉ループ極（●）の動きと、虚軸を越えて発散する点を観察</p>
             </div>
 
             <div class="control-group">
@@ -756,7 +756,7 @@
           <p class="chapter-eyebrow">CHAPTER 05 · FREQUENCY DOMAIN ANALYSIS</p>
           <h2 class="chapter-title">周波数応答・ボード線図・ナイキスト線図</h2>
           <p class="chapter-lead">
-            システムにさまざまな周波数 <span class="mono">ω</span> の正弦波を入れたときの「振幅の倍率（ゲイン [dB]）」と「時間的なズレ（位相 [deg]）」を調べるのが周波数応答法です。実機テストだけでモデル化でき、さらに<strong>ゲイン余裕・位相余裕</strong>から「あとどれだけ余裕があるか」を定量評価できる実務最強の設計武器です。
+            システムに周波数 <span class="mono">ω</span> の正弦波を入れたときの「振幅の倍率（ゲイン [dB]）」と「時間的なズレ（位相 [deg]）」を調べる周波数応答法。実機テストだけでモデル化でき、<strong>ゲイン余裕・位相余裕</strong>から余裕を定量評価できる、実務で最強の設計手法
           </p>
         </div>
 
@@ -764,7 +764,7 @@
           <div class="panel panel-pad controls-col">
             <div>
               <h3 style="font-size:1.04rem;margin-bottom:4px;">周波数応答ワークベンチ</h3>
-              <p style="font-size:0.82rem;">プリセットを選び、無駄時間や位相進み補償を操作して、ボード線図とナイキスト線図の連動を確認しましょう。</p>
+              <p style="font-size:0.82rem;">プリセットを選び、無駄時間や位相進み補償を操作して、ボード線図とナイキスト線図の連動を確認</p>
             </div>
 
             <div class="preset-row" id="freq-presets"></div>
@@ -862,7 +862,7 @@
           <p class="chapter-eyebrow">CHAPTER 06 · PRACTICAL PID TUNING LAB</p>
           <h2 class="chapter-title">PID制御の実践チューニング実験室</h2>
           <p class="chapter-lead">
-            工場・空調・ドローン・自動車など実世界の制御ループの9割以上で使われる<strong>PID制御</strong>。<strong>P（現在のズレ）</strong>・<strong>I（過去のズレの蓄積）</strong>・<strong>D（未来の勢いの予測）</strong>の3要素に加え、現場で必ず直面する「外乱」「アクチュエータ飽和」「積分ワインドアップ」「センサノイズ」までリアルに体験できます。
+            工場・空調・ドローン・自動車など実世界の制御ループの9割以上で使われる<strong>PID制御</strong>。<strong>P（現在のズレ）</strong>・<strong>I（過去のズレの蓄積）</strong>・<strong>D（未来の勢いの予測）</strong>の3要素に加え、「外乱」「アクチュエータ飽和」「積分ワインドアップ」「センサノイズ」も体験できる
           </p>
         </div>
 
@@ -985,7 +985,7 @@
           <p class="chapter-eyebrow">CHAPTER 07 · MODERN CONTROL &amp; LQR OPTIMAL REGULATOR</p>
           <h2 class="chapter-title">現代制御理論と倒立振子 LQR リアルタイム実験室</h2>
           <p class="chapter-lead">
-            手のひらの上にほうきを逆さに立てる<strong>倒立振子</strong>は、開ループで完全に不安定なうえ「台車位置 <span class="mono">x</span>」と「振子角度 <span class="mono">θ</span>」の2つを1つの力 <span class="mono">u</span> で同時に制御する多変数問題です。状態方程式 <span class="mono">ẋ = Ax + Bu</span> と<strong>最適レギュレータ（LQR）</strong>を使い、リッカチ方程式をブラウザ内でリアルタイムに解いて倒立を維持させましょう！
+            手のひらの上にほうきを逆さに立てる<strong>倒立振子</strong>は、開ループで不安定なうえ、「台車位置 <span class="mono">x</span>」と「振子角度 <span class="mono">θ</span>」の2つを1つの力 <span class="mono">u</span> で同時に制御する多変数問題。状態方程式 <span class="mono">ẋ = Ax + Bu</span> と<strong>最適レギュレータ（LQR）</strong>を使い、リッカチ方程式をブラウザ内でリアルタイムに解いて倒立を維持する
           </p>
         </div>
 
@@ -993,7 +993,7 @@
           <div class="panel panel-pad controls-col">
             <div>
               <h3 style="font-size:1.04rem;margin-bottom:4px;">LQR 重み設計（リッカチ方程式リアルタイム求解）</h3>
-              <p style="font-size:0.82rem;">評価関数 <span class="mono">J = ∫(xᵀQx + R u²)dt</span> の重みを変えると、最適フィードバックゲイン <span class="mono">K</span> が即座に再計算されます。</p>
+              <p style="font-size:0.82rem;">評価関数 <span class="mono">J = ∫(xᵀQx + R u²)dt</span> の重みを変えると、最適フィードバックゲイン <span class="mono">K</span> を即座に再計算</p>
             </div>
 
             <div class="preset-row" id="lqr-presets"></div>
@@ -1071,7 +1071,7 @@
             <h3>可制御性と極配置</h3>
             <div class="formula-box" style="font-size:0.79rem;">rank [B, AB, …, A^(n−1)B] = n</div>
             <p>
-              入力 <span class="mono">u</span> からすべての内部状態を動かせる（可制御）ならば、状態フィードバック <span class="mono">u = −Kx</span> で閉ループの極を望みの位置へ自由に配置できます。
+              入力 <span class="mono">u</span> からすべての内部状態を動かせる（可制御）なら、状態フィードバック <span class="mono">u = −Kx</span> で閉ループの極を望みの位置へ配置できる
             </p>
           </article>
           <article class="panel concept-card">
@@ -1079,7 +1079,7 @@
             <h3>可観測性とカルマンフィルタ</h3>
             <div class="formula-box" style="font-size:0.79rem;">x̂̇ = Ax̂ + Bu + L(y − Cx̂)</div>
             <p>
-              すべての状態にセンサを付けられなくても、系が可観測ならオブザーバや<strong>カルマンフィルタ</strong>が出力履歴から角速度・位置をノイズ除去しつつリアルタイム推定します。
+              すべての状態にセンサを付けられなくても、可観測ならオブザーバや<strong>カルマンフィルタ</strong>が出力履歴から角速度・位置をノイズ除去しつつリアルタイムに推定する
             </p>
           </article>
           <article class="panel concept-card">
@@ -1087,7 +1087,7 @@
             <h3>分離定理と現代の応用</h3>
             <div class="formula-box" style="font-size:0.79rem;">eig(CL) = eig(A−BK) ∪ eig(A−LC)</div>
             <p>
-              線形系では「最適制御器 <span class="mono">K</span> の設計」と「最適推定器 <span class="mono">L</span> の設計」を完全に独立して行えます（LQG制御）。これがロケット姿勢制御や自律ドローンの基礎です。
+              線形系では「最適制御器 <span class="mono">K</span> の設計」と「最適推定器 <span class="mono">L</span> の設計」を独立に行える（LQG制御）。ロケット姿勢制御や自律ドローンの基礎
             </p>
           </article>
         </div>
@@ -1103,7 +1103,7 @@
           <p class="chapter-eyebrow">PRACTICE &amp; REFERENCE · QUIZ &amp; GLOSSARY</p>
           <h2 class="chapter-title">理解度チェッククイズ ＆ 制御工学用語辞書</h2>
           <p class="chapter-lead">
-            全14問の4択クイズで制御工学の重要ポイントを確認し、42語の検索可能なリファレンス辞書で定義と数式をいつでも振り返れます。
+            全14問の4択クイズと、42語の検索可能な用語辞書
           </p>
         </div>
 
@@ -1202,7 +1202,7 @@
             </span>
           </a>
           <p class="footer-brand-desc">
-            フィードバック制御・ラプラス変換・伝達関数・s平面の極配置・ラウス安定判別・根軌跡・ボード＆ナイキスト線図・PIDチューニング・現代制御（LQR倒立振子）まで、制御工学の本質を動くリアルタイムシミュレーションと図解でまとめた無料Web学習サイトです。
+            フィードバック制御・ラプラス変換・伝達関数・s平面の極配置・ラウス安定判別・根軌跡・ボード＆ナイキスト線図・PIDチューニング・現代制御（LQR倒立振子）を、シミュレーションと図解でまとめた無料Web学習サイト
           </p>
         </div>
 
