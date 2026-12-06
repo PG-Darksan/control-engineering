@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://pg-darksan.github.io/control-engineering/sitemap.xml
